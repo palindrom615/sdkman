@@ -1,8 +1,8 @@
-package script
+﻿package script
 
 import (
 	"fmt"
-	"github.com/palindrom615/sdkman/sdk"
+	"gitlab.com/zartc/sdkman-patched/sdk"
 	"github.com/yargevad/filepathx"
 	"os/exec"
 	"path/filepath"

@@ -1,10 +1,10 @@
-package cmd
+﻿package cmd
 
 import (
-	"github.com/palindrom615/sdkman/api"
-	"github.com/palindrom615/sdkman/custom_errors"
-	"github.com/palindrom615/sdkman/sdk"
-	"github.com/palindrom615/sdkman/util"
+	"gitlab.com/zartc/sdkman-patched/api"
+	"gitlab.com/zartc/sdkman-patched/custom_errors"
+	"gitlab.com/zartc/sdkman-patched/sdk"
+	"gitlab.com/zartc/sdkman-patched/util"
 	"github.com/spf13/cobra"
 )
 

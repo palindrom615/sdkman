@@ -1,9 +1,9 @@
-package cmd
+﻿package cmd
 
 import (
 	"fmt"
-	store2 "github.com/palindrom615/sdkman/store"
-	"github.com/palindrom615/sdkman/util"
+	store2 "gitlab.com/zartc/sdkman-patched/store"
+	"gitlab.com/zartc/sdkman-patched/util"
 	"os"
 	"path/filepath"
 

@@ -1,8 +1,8 @@
-package cmd
+﻿package cmd
 
 import (
-	"github.com/palindrom615/sdkman/script"
-	"github.com/palindrom615/sdkman/sdk"
+	"gitlab.com/zartc/sdkman-patched/script"
+	"gitlab.com/zartc/sdkman-patched/sdk"
 	"github.com/spf13/cobra"
 	"runtime"
 )

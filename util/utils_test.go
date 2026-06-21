@@ -1,7 +1,7 @@
-package util_test
+﻿package util_test
 
 import (
-	"github.com/palindrom615/sdkman/util"
+	"gitlab.com/zartc/sdkman-patched/util"
 	"os"
 	"path/filepath"
 	"testing"

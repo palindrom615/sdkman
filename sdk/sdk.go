@@ -1,11 +1,11 @@
-package sdk
+﻿package sdk
 
 import (
 	"github.com/mholt/archiver/v3"
 	"github.com/otiai10/copy"
-	"github.com/palindrom615/sdkman/api"
-	"github.com/palindrom615/sdkman/custom_errors"
-	"github.com/palindrom615/sdkman/store"
+	"gitlab.com/zartc/sdkman-patched/api"
+	"gitlab.com/zartc/sdkman-patched/custom_errors"
+	"gitlab.com/zartc/sdkman-patched/store"
 	"io/ioutil"
 	"os"
 	"path/filepath"
@@ -87,9 +87,9 @@ func (sdk Sdk) Unarchive() error {
 
 // Use links sdk with symlink named "current" so the sdk is used as default.
 // It tries three strategies in order:
-//  1. Symlink    — works on Linux/Mac and Windows with Developer Mode enabled.
-//  2. Junction   — Windows only; works without Developer Mode or admin rights.
-//  3. Copy       — last resort; costs ~300 MB of disk space per candidate.
+//  1. Symlink    â€” works on Linux/Mac and Windows with Developer Mode enabled.
+//  2. Junction   â€” Windows only; works without Developer Mode or admin rights.
+//  3. Copy       â€” last resort; costs ~300 MB of disk space per candidate.
 func (sdk Sdk) Use() error {
 	currentPath := Sdk{sdk.Candidate, "current", sdk.SdkHome}.installPath()
 	os.Remove(currentPath)

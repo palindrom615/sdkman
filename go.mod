@@ -1,4 +1,4 @@
-module github.com/palindrom615/sdkman
+﻿module gitlab.com/zartc/sdkman-patched
 
 go 1.17
 

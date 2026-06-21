@@ -1,7 +1,7 @@
-package sdk
+﻿package sdk
 
 import (
-	"github.com/palindrom615/sdkman/custom_errors"
+	"gitlab.com/zartc/sdkman-patched/custom_errors"
 	"os"
 	"path/filepath"
 	"reflect"

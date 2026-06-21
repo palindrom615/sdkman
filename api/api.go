@@ -1,9 +1,9 @@
-package api
+﻿package api
 
 import (
 	"bytes"
 	"fmt"
-	"github.com/palindrom615/sdkman/util"
+	"gitlab.com/zartc/sdkman-patched/util"
 	"io"
 	"io/ioutil"
 	"mime"

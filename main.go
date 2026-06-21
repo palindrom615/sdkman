@@ -1,7 +1,7 @@
-package main
+﻿package main
 
 import (
-	"github.com/palindrom615/sdkman/cmd"
+	"gitlab.com/zartc/sdkman-patched/cmd"
 )
 
 func main() {
