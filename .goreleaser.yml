@@ -51,11 +51,20 @@ gitlab_urls:
   api: https://gitlab.com/api/v4/
   download: https://gitlab.com
 
+publishers:
+  - name: gitlab-generic-packages
+    ids: [sdk]
+    cmd: curl --silent --fail --header "PRIVATE-TOKEN: {{ .Env.GITLAB_TOKEN }}" --upload-file "{{ .ArtifactPath }}" "https://gitlab.com/api/v4/projects/83608632/packages/generic/sdkman/{{ .Version }}/{{ .ArtifactName }}"
+  - name: gitlab-generic-packages-checksums
+    checksum: true
+    cmd: curl --silent --fail --header "PRIVATE-TOKEN: {{ .Env.GITLAB_TOKEN }}" --upload-file "{{ .ArtifactPath }}" "https://gitlab.com/api/v4/projects/83608632/packages/generic/sdkman/{{ .Version }}/{{ .ArtifactName }}"
+
 scoops:
   - repository:
       owner: zartc
       name: zartc-scoop-bucket
       token: "{{ .Env.GITLAB_TOKEN }}"
+    url_template: "https://gitlab.com/api/v4/projects/83608632/packages/generic/sdkman/{{ .Version }}/{{ .ArtifactName }}"
     homepage: "https://gitlab.com/zartc/sdkman-patched"
     license: Apache License 2.0
     description: "SDKMan client for Windows with directory junction support (no Developer Mode required)"
