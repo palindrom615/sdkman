@@ -85,15 +85,20 @@ func (sdk Sdk) Unarchive() error {
 	return err
 }
 
-// Use links sdk with symlink named "current" so the sdk is used as default
+// Use links sdk with symlink named "current" so the sdk is used as default.
+// It tries three strategies in order:
+//  1. Symlink    — works on Linux/Mac and Windows with Developer Mode enabled.
+//  2. Junction   — Windows only; works without Developer Mode or admin rights.
+//  3. Copy       — last resort; costs ~300 MB of disk space per candidate.
 func (sdk Sdk) Use() error {
-	os.Remove(Sdk{sdk.Candidate, "current", sdk.SdkHome}.installPath())
+	currentPath := Sdk{sdk.Candidate, "current", sdk.SdkHome}.installPath()
+	os.Remove(currentPath)
 
 	targetPath, _ := filepath.Abs(sdk.installPath())
-	err := os.Symlink(targetPath, Sdk{sdk.Candidate, "current", sdk.SdkHome}.installPath())
-	if err != nil {
-		// windows requires admin privilege to make symlink and I don't want to
-		copy.Copy(sdk.installPath(), Sdk{sdk.Candidate, "current", sdk.SdkHome}.installPath())
+	if err := os.Symlink(targetPath, currentPath); err != nil {
+		if err := createJunction(currentPath, targetPath); err != nil {
+			copy.Copy(sdk.installPath(), currentPath)
+		}
 	}
 	return nil
 }
