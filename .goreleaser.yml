@@ -54,7 +54,7 @@ gitlab_urls:
 scoops:
   - repository:
       owner: zartc
-      name: scoop-bucket
+      name: zartc-scoop-bucket
       token: "{{ .Env.GITLAB_TOKEN }}"
     homepage: "https://gitlab.com/zartc/sdkman-patched"
     license: Apache License 2.0
