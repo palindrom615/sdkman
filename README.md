@@ -1,10 +1,28 @@
-# sdkman
+# sdkman (patched fork)
 
 [![Build Status](https://travis-ci.org/palindrom615/sdkman.svg?branch=master)](https://travis-ci.org/palindrom615/sdkman) [![release](https://github.com/palindrom615/sdkman/workflows/release/badge.svg)](https://github.com/palindrom615/sdkman/releases)
 
 **cli stands for client!**
 
-This is unofficial client of [SDKMAN!](https://sdkman.io/) which is a tool for managing parallel versions of multiple Software Development Kits like jdk, gradle, scala and etc.
+This is a fork of [palindrom615/sdkman](https://github.com/palindrom615/sdkman), an unofficial client of [SDKMAN!](https://sdkman.io/) for managing parallel versions of multiple Software Development Kits.
+
+## What this fork adds
+
+On Windows, `sdk use` needs to point the `current` directory at the chosen SDK version. The upstream implementation tries a symlink first, then falls back to copying the entire SDK directory (~300 MB) when symlink creation fails (which happens without Developer Mode or admin rights).
+
+This fork adds a **Windows directory junction** as an intermediate fallback:
+
+| Strategy | Requires | Disk cost |
+|---|---|---|
+| Symlink | Developer Mode or admin rights | none |
+| **Junction** *(new)* | **nothing** | **none** |
+| Copy | nothing | ~300 MB per candidate |
+
+Junctions are transparent to PATH resolution and are cleaned up correctly by `os.Remove`, so `sdk use` switches versions efficiently even on a standard Windows account.
+
+The change is in `sdk/Use()` (`sdk/sdk.go`) with platform-specific implementation in `sdk/junction_windows.go` (using `syscall`, no new dependencies) and a no-op stub in `sdk/junction_others.go` for Linux/macOS.
+
+A pull request has been opened upstream: [palindrom615/sdkman#...](https://github.com/palindrom615/sdkman/pulls)
 
 ## Installation
 
