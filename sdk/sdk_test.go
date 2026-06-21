@@ -1,4 +1,4 @@
-﻿package sdk
+package sdk
 
 import (
 	"gitlab.com/zartc/sdkman-patched/custom_errors"

@@ -1,4 +1,4 @@
-﻿package util_test
+package util_test
 
 import (
 	"gitlab.com/zartc/sdkman-patched/util"

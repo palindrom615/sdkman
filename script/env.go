@@ -1,4 +1,4 @@
-﻿package script
+package script
 
 import (
 	"fmt"

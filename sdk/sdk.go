@@ -1,4 +1,4 @@
-﻿package sdk
+package sdk
 
 import (
 	"github.com/mholt/archiver/v3"

@@ -1,4 +1,4 @@
-﻿package main
+package main
 
 import (
 	"gitlab.com/zartc/sdkman-patched/cmd"

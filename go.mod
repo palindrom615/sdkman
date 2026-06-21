@@ -1,4 +1,4 @@
-﻿module gitlab.com/zartc/sdkman-patched
+module gitlab.com/zartc/sdkman-patched
 
 go 1.17
 

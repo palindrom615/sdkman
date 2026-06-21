@@ -1,4 +1,4 @@
-﻿package cmd
+package cmd
 
 import (
 	"gitlab.com/zartc/sdkman-patched/custom_errors"
