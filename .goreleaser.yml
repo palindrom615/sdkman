@@ -1,3 +1,5 @@
+version: 2
+
 project_name: sdkman
 
 before:
@@ -38,7 +40,7 @@ checksum:
   name_template: checksums.txt
 
 snapshot:
-  name_template: "{{ .Tag }}-next"
+  version_template: "{{ .Tag }}-next"
 
 release:
   gitlab:
@@ -54,7 +56,6 @@ scoops:
       owner: zartc
       name: scoop-bucket
       token: "{{ .Env.GITLAB_TOKEN }}"
-      git_url: "https://zartc:{{ .Env.GITLAB_TOKEN }}@gitlab.com/zartc/scoop-bucket.git"
     homepage: "https://gitlab.com/zartc/sdkman-patched"
     license: Apache License 2.0
     description: "SDKMan client for Windows with directory junction support (no Developer Mode required)"
