@@ -29,7 +29,7 @@ A pull request has been opened upstream: [palindrom615/sdkman#...](https://githu
 ### Windows & scoop
 
 ```powershell
-scoop bucket add palindrom615 https://github.com/palindrom615/scoop-bucket
+scoop bucket add zartc git@gitlab.com:zartc/zartc-scoop-bucket.git
 scoop install sdkman
 ```
 
